@@ -1,0 +1,88 @@
+.cart-page {
+  min-height: 100vh;
+  padding-top: 130px;
+  padding-bottom: 60px;
+  background: #020303;
+  color: white;
+  text-align: center;
+}
+
+.cart-table {
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+  border-collapse: collapse;
+  background: rgba(0,255,255,0.05);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cart-table th, .cart-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,255,255,0.25);
+}
+
+.cart-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* qty buttons */
+.cart-table button {
+  padding: 4px 10px;
+  margin: 0 3px;
+  border-radius: 8px;
+  border: 1px solid cyan;
+  background: transparent;
+  color: cyan;
+  cursor: pointer;
+}
+
+/* REMOVE ICON BUTTON */
+.remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 16px;
+  background: rgba(255, 0, 0, 0.08) !important;
+  border: 2px solid #ff4d4d !important;
+  color: #ff4d4d !important;
+
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.remove-btn span {
+  font-size: 18px;
+}
+
+
+
+.remove-btn:hover {
+  background: rgba(255, 0, 0, 0.25);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  transform: scale(1.04);
+}
+
+
+/* bottom buttons */
+.cart-footer {
+  margin-top: 18px;
+}
+
+.clear-btn {
+  margin-right: 8px;
+  border: 1px solid orange;
+  color: orange;
+  background: transparent;
+}
+
+.checkout-btn {
+  border: 1px solid lime;
+  color: lime;
+  background: transparent;
+}

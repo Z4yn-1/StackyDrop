@@ -1,0 +1,31 @@
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  animation: toastIn 0.35s ease;
+  z-index: 100000;
+  box-shadow: 0 0 18px rgba(0,234,255,0.4);
+}
+
+.toast.success {
+  background: linear-gradient(90deg, #00eaff, #6f7cff);
+}
+
+.toast.error {
+  background: linear-gradient(90deg, #ff2f4b, #ff6f61);
+}
+
+.toast.warning {
+  background: linear-gradient(90deg, #ffd600, #ff9100);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}

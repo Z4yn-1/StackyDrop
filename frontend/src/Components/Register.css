@@ -1,0 +1,154 @@
+:root {
+  --bg: #06070a;
+  --accent: #6ef3ff;
+  --accent-2: #9b7dff;
+  --glass: rgba(255,255,255,0.04);
+  --bubble-glow: rgba(110,243,255,0.08);
+}
+
+/* base */
+* { box-sizing: border-box; }
+body,html,#root { height:100%; margin:0; padding:0; font-family:Inter, system-ui, -apple-system; }
+.vr-wrap {
+  width:100vw; height:100vh; display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(1200px 500px at 10% 15%, rgba(155,125,255,0.06), transparent 6%),
+    radial-gradient(900px 300px at 90% 85%, rgba(110,243,255,0.03), transparent 10%),
+    var(--bg);
+  color:#e7eef8; overflow:hidden;
+}
+.stage { width:420px; max-width:94%; z-index:2; position:relative; }
+
+/* podium + card */
+.podium { padding:30px; border-radius:18px; background: rgba(255,255,255,0.02);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6); backdrop-filter: blur(8px); }
+.vr-holo { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.logo-plate { width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
+.logo-plate .mark { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:#021018; font-weight:800; }
+
+/* card */
+.card { border-radius:14px; padding:18px; background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+
+/* switch */
+.switch { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+.pill { padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px;
+  color:rgba(230,245,255,0.8); transition: all 220ms ease; border:1px solid rgba(255,255,255,0.04); background:transparent; }
+.pill.active { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021018; transform:translateY(-2px); }
+
+/* form layout */
+.auth-form { display:grid; gap:12px; }
+.field { position:relative; display:block; }
+.row-2 { display:flex; gap:10px; }
+.field-inline { flex:1; }
+
+/* bubble wrapper and animated accents */
+.field::before,
+.field::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  filter: blur(8px);
+}
+.field::before {
+  width: 160px; height: 80px; left: -36px; top: -22px;
+  background: radial-gradient(circle at 30% 30%, rgba(110,243,255,0.08), transparent 35%),
+              radial-gradient(circle at 80% 70%, rgba(155,125,255,0.04), transparent 20%);
+  transform: translateY(0) scale(0.95);
+  animation: bubbleFloat 6s linear infinite;
+  z-index: 0;
+}
+.field::after {
+  width: 110px; height: 52px; right: -20px; bottom: -18px;
+  background: radial-gradient(circle at 20% 40%, rgba(110,243,255,0.04), transparent 30%);
+  transform: translateY(0) scale(0.9);
+  animation: bubbleFloat 8s linear infinite reverse;
+  z-index: 0;
+}
+
+/* bubble-input style */
+.bubble-input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #e9f7ff;
+  backdrop-filter: blur(6px) saturate(120%);
+  outline: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms;
+  box-shadow: 0 6px 18px rgba(2,6,12,0.6), inset 0 -6px 18px rgba(255,255,255,0.01);
+}
+
+/* low transparency watery look */
+.bubble-input::placeholder { color: rgba(230,245,255,0.55); }
+.bubble-input:focus {
+  transform: translateY(-3px);
+  border-color: rgba(110,243,255,0.32);
+  box-shadow: 0 10px 40px rgba(110,243,255,0.06);
+}
+
+/* subtle inner ripple on input when typing */
+.bubble-input:focus::after {}
+
+/* button */
+.btn { margin-top:6px; padding:12px 16px; border-radius:12px; border:none; cursor:pointer; font-weight:700;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021018; box-shadow: 0 10px 30px rgba(155,125,255,0.12); }
+.btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+/* small error */
+.error { color:#ffb4b4; font-size:12px; margin-top:6px; }
+
+/* particle faint overlay to make bubbles visible on dark bg */
+.particles {
+  position: absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(110,243,255,0.015), transparent 6%),
+    radial-gradient(circle at 80% 70%, rgba(155,125,255,0.01), transparent 6%);
+}
+
+/* keyframes */
+@keyframes bubbleFloat {
+  0% { transform: translateY(0) scale(0.95) rotate(0deg); opacity: 0.9; }
+  50% { transform: translateY(-8px) scale(1.02) rotate(4deg); opacity: 0.95; }
+  100% { transform: translateY(0) scale(0.95) rotate(0deg); opacity: 0.9; }
+}
+
+/* responsive */
+@media (max-width: 480px) {
+  .stage { width:92%; padding: 8px; }
+  .row-2 { flex-direction: column; }
+}
+
+
+.back-arrow {
+  font-size: 22px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: inline-block;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+.back-arrow:hover {
+  transform: translateX(-3px);
+  color: var(--accent-2);
+}
+
+
+/* make main Sign In / Create Account button text grey */
+.btn {
+  color: rgba(230,245,255,0.55) !important;
+}
+
+/* when hovered, keep it readable */
+.btn:hover {
+  color: rgba(255,255,255,0.75) !important;
+}
+

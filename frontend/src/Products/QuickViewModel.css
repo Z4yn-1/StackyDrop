@@ -1,0 +1,163 @@
+/* OVERLAY */
+.qv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* SMALLER / MEDIUM MODAL BOX */
+.qv-box {
+  width: 88%;
+  max-width: 680px;         /* ⬅️ reduced from 900px */
+  max-height: 86vh;         /* ⬅️ prevents overflow */
+  overflow-y: auto;
+
+  background: #070b0d;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+
+  padding: 20px;
+  animation: popup 0.35s ease;
+  position: relative;
+  color: #eafaff;
+
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.15);
+}
+
+@keyframes popup {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* CLOSE BUTTON */
+.qv-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #eee;
+  cursor: pointer;
+}
+
+/* CONTENT LAYOUT – tighter */
+.qv-content {
+  display: flex;
+  gap: 14px;                /* smaller gap */
+}
+
+/* LEFT IMAGE SECTION */
+.qv-left {
+  width: 42%;               /* ⬅️ reduced */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qv-img {
+  width: 100%;
+  aspect-ratio: 1/1.2;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.18);
+}
+
+.qv-noimg {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9feaff;
+}
+
+/* RIGHT SECTION SMALLER */
+.qv-right {
+  width: 58%;               /* ⬅️ reduced */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* TITLE / PRICE */
+.qv-title {
+  font-size: 1.3rem;        /* ⬅️ reduced */
+  font-weight: 800;
+}
+
+.qv-price {
+  font-size: 1.15rem;       /* ⬅️ reduced */
+  font-weight: 900;
+  color: #00eaff;
+}
+
+/* DESC */
+.qv-desc {
+  color: #cfe7e7;
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+}
+
+/* ACTION BUTTONS */
+.qv-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.qv-wish,
+.qv-cart,
+.qv-view {
+  padding: 10px 14px;       /* ⬅️ smaller buttons */
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;       /* ⬅️ reduced */
+}
+
+/* INDIVIDUAL BUTTON STYLES */
+.qv-wish {
+  background: #1e1e1e;
+  color: white;
+}
+
+.qv-wish.active {
+  background: #ff5a94;
+  color: #000;
+}
+
+.qv-cart {
+  background: linear-gradient(90deg, #00eaff, #00ffb3);
+  color: black;
+}
+
+.qv-view {
+  background: transparent;
+  border: 1px solid #00eaff;
+  color: #00eaff;
+}
+
+/* MOBILE — goes full width nicely */
+@media (max-width: 768px) {
+  .qv-box {
+    max-width: 95%;
+  }
+
+  .qv-content {
+    flex-direction: column;
+  }
+
+  .qv-left,
+  .qv-right {
+    width: 100%;
+  }
+}

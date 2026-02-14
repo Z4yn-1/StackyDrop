@@ -1,0 +1,38 @@
+/* FORCE NAVBAR to always span the SAME WIDTH */
+.navbar {
+  width: 100%;
+  max-width: 1500px;   /* SAME AS HOME PAGE FEEL */
+  margin: 0 auto;      /* Center it */
+  padding: 0 40px;     /* Balanced left-right space */
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.9);
+}
+
+/* Make sure every page content is centered the same */
+.page-content {
+  width: 100%;
+  max-width: 1500px;     /* SAME as navbar for perfect alignment */
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Remove page-specific left/right padding problems */
+.contact-wrapper,
+.about-wrapper,
+.category-wrapper,
+.landing-container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* MASTER PAGE WIDTH CONTROLLER */
+.page-shell {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;   /* same spacing left-right */
+}

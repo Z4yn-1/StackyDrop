@@ -1,0 +1,214 @@
+.sp-page {
+  min-height: 100vh;
+  padding-top: 120px;
+  background: #020303;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.sp-back {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.sp-back:hover { color: cyan; }
+
+.sp-card {
+  width: 100%;
+  max-width: 950px;
+  padding: 25px 32px;
+  border-radius: 22px;
+  background: radial-gradient(circle at top,
+    rgba(0,255,255,0.08),
+    rgba(0,0,0,0.92));
+  box-shadow: 0 0 35px rgba(0,255,255,0.18);
+}
+
+.sp-title {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+/* ================= SLIDER ================= */
+
+.sp-slider {
+  width: 80%;
+  max-width: 650px;
+  height: 350px;     /* ⭐ increased height */
+  margin: 0 auto 22px auto;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(0,255,255,0.25);
+}
+
+.sp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* arrows */
+.sp-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.55);
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid cyan;
+}
+
+.sp-arrow.left { left: 10px; }
+.sp-arrow.right { right: 10px; }
+
+.sp-arrow:hover {
+  box-shadow: 0 0 10px cyan;
+}
+
+/* dots */
+.sp-dots {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.sp-dot {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border-radius: 50%;
+  border: 1px solid cyan;
+  display: inline-block;
+  background: transparent;
+}
+
+.sp-dot.active { background: cyan; }
+
+/* ================= DETAILS – centered ================= */
+
+.sp-info {
+  text-align: center;          /* center text */
+  margin-bottom: 30px;         /* ⭐ asked by you */
+}
+
+.sp-price {
+  font-size: 30px;
+  color: cyan;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.sp-desc {
+  font-size: 17px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.sp-meta {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* ================= BUTTONS ================= */
+
+.sp-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-btn-outline {
+  width: 100%;
+  padding: 11px 0;
+  border-radius: 14px;
+  background: transparent;
+  color: cyan;
+  border: 2px solid cyan;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.sp-btn-outline:hover {
+  background: rgba(0,255,255,0.1);
+  box-shadow: 0 0 18px rgba(0,255,255,0.3);
+}
+
+.sp-btn-outline.danger {
+  color: #ff3b3b;
+  border-color: #ff3b3b;
+}
+
+.sp-btn-outline.danger:hover {
+  background: rgba(255,0,0,0.1);
+  box-shadow: 0 0 18px rgba(255,0,0,0.35);
+}
+
+
+/* ================= CONFIRM POPUP ================= */
+
+.confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+.confirm-box {
+  width: 320px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #031013;
+  border: 1px solid cyan;
+  box-shadow: 0 0 25px rgba(0,255,255,0.3);
+  text-align: center;
+}
+
+.confirm-box h3 {
+  margin-bottom: 8px;
+}
+
+.confirm-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirm-btn {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px solid cyan;
+  color: cyan;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.confirm-btn:hover {
+  background: rgba(0,255,255,0.1);
+}
+
+.confirm-btn.danger {
+  border-color: #ff4242;
+  color: #ff4242;
+}
+
+.confirm-btn.danger:hover {
+  background: rgba(255,0,0,0.1);
+}

@@ -1,0 +1,69 @@
+/* Reset included globally */
+
+/* Main wrapper */
+.landing-container {
+  width: 100%;
+  background: radial-gradient(circle at 10% 20%, #060606, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HERO SECTION */
+.hero-section {
+  height: 100vh;
+  width: 100%;
+  padding: 0 1rem;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 3rem;
+  max-width: 900px;
+  margin: auto;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: #aaa;
+  margin-top: 15px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Explore button */
+.explore-btn {
+  margin-top: 25px;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+}
+
+/* Scroll icon */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+}
+
+/* About section placeholder */
+.about-scroll-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 0;
+}
+
+.landing-container {
+  padding-top: 84px; /* match navbar height */
+}

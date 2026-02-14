@@ -1,0 +1,100 @@
+.admin-dashboard {
+  padding: 5rem 0;
+  background: #000;
+  color: white;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.admin-dashboard h1 {
+  color: #00eaff;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: "Orbitron", sans-serif;
+}
+
+/* 📊 Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(20, 20, 20, 0.9);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(111, 124, 255, 0.3);
+}
+
+th,
+td {
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+  background: rgba(0, 234, 255, 0.15);
+}
+
+/* 🟡 Status Colors */
+.status.pending {
+  color: #ffae00;
+}
+
+.status.resolved {
+  color: #00ff99;
+}
+
+/* 🔘 Buttons */
+button {
+  background: linear-gradient(90deg, #00eaff, #6f7cff);
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(111, 124, 255, 0.5);
+}
+
+/* PAGINATION */
+.pagination {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-btn,
+.page-num {
+  background: rgba(0, 234, 255, 0.15);
+  color: #00eaff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 234, 255, 0.4);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-num.active {
+  background: linear-gradient(90deg, #00eaff, #6f7cff);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.6);
+}
+
+.page-btn:hover,
+.page-num:hover {
+  transform: scale(1.08);
+}
+
+.admin-dashboard {
+  padding-top: 84px;
+}

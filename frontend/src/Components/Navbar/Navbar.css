@@ -1,0 +1,354 @@
+/* ===========================
+   IMPORTS & ROOT VARIABLES
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --content-max-width: 1400px;
+  --nav-height: 84px;
+  --footer-height: 120px;
+
+  --accent-a: #00eaff;
+  --accent-b: #6f7cff;
+
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.18);
+
+  /* Glow Colors */
+  --user-glow: rgba(0, 234, 255, 0.3);
+  --user-hover: rgba(0, 234, 255, 0.1);
+  --user-border: linear-gradient(90deg, #00eaff, #6f7cff);
+
+  /* Animated Navbar Border */
+  --border-gradient: linear-gradient(90deg, #00eaff, #6f7cff, #00eaff);
+}
+
+/* ===========================
+    GLOBAL
+=========================== */
+html,body {
+  padding: 0;
+  margin: 0;
+  background: #000;
+}
+
+/* ===========================
+    NAVBAR OUTER (animated border)
+=========================== */
+.navbar-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid transparent;
+
+  animation: borderFlow 6s infinite linear;
+  border-image: var(--border-gradient) 1;
+
+  display: flex;
+  align-items: center;
+  z-index: 9999;
+}
+
+@keyframes borderFlow {
+  0% { border-image-slice: 1; border-image-width: 2px; }
+  50% { border-image-slice: 1; border-image-width: 4px; }
+  100% { border-image-slice: 1; border-image-width: 2px; }
+}
+
+/* ===========================
+    NAVBAR INNER
+=========================== */
+.navbar {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: var(--nav-height);
+  padding: 0 22px;
+}
+
+/* ===========================
+    LOGO SECTION
+=========================== */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.logo-box {
+  width: 56px;
+  height: 56px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight:800;
+  font-size:18px;
+
+  border-radius: 15px;
+  color:#00292b;
+  background: linear-gradient(145deg, #00eaff, #13b9ff);
+
+  box-shadow:
+    0 0 16px var(--user-glow),
+    inset 0 0 8px rgba(255,255,255,0.2);
+  
+  transition: 0.25s ease;
+}
+
+.logo-box:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.logo-text {
+  font-family:'Orbitron';
+  font-size:30px;
+  font-weight:700;
+
+  background:linear-gradient(90deg, #00eaff, #6f7cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow: 0 0 15px rgba(0,234,255,0.25);
+}
+
+/* ===========================
+    NAV BUTTONS
+=========================== */
+.nav-links {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+
+  color: #9cecff;
+  font-family: "Poppins";
+  font-size: 15px;
+  font-weight: 600;
+
+  padding: 10px 12px;
+  border-radius: 8px;
+
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.nav-btn:hover {
+  color: white;
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(0, 234, 255, 0.15);
+  color: white;
+  box-shadow: 0 0 12px rgba(0,234,255,0.2);
+  position: relative;
+}
+
+.nav-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 38px;
+  height: 4px;
+
+  border-radius: 6px;
+  background: var(--user-border);
+}
+
+/* ===========================
+    STRIPE-STYLE USER SECTION
+=========================== */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  height: 56px;
+  padding: 0 14px;
+
+  border-radius: 14px;
+  cursor: pointer;
+
+  backdrop-filter: blur(4px);
+  transition: 0.25s ease;
+}
+
+.user-info:hover {
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 18px rgba(0,234,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* Avatar glow */
+.user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 2px solid rgba(0, 234, 255, 0.4);
+
+  box-shadow:
+    0 0 18px rgba(0, 234, 255, 0.35),
+    0 0 28px rgba(111, 124, 255, 0.25);
+
+  transition: 0.25s ease;
+}
+
+.user-info:hover .user-avatar {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 22px rgba(0, 234, 255, 0.5),
+    0 0 40px rgba(111, 124, 255, 0.4);
+}
+
+/* User name */
+.user-name {
+  font-family: "Poppins";
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+}
+
+/* Admin badge */
+.admin-badge {
+  margin-left: 8px;
+  font-size: 11px;
+  padding: 3px 8px;
+
+  font-weight: 700;
+  border-radius: 12px;
+
+  background: var(--user-border);
+  color: #002324;
+
+  box-shadow: 0 0 10px rgba(0,234,255,0.4);
+}
+
+/* Highlight when dropdown is open */
+.user-info.dropdown-open {
+  background: rgba(0,234,255,0.12);
+  box-shadow:
+    0 0 20px rgba(0,234,255,0.5),
+    inset 0 0 10px rgba(0,234,255,0.28);
+}
+
+/* ===========================
+    DROPDOWN PANEL
+=========================== */
+.dropdown-new {
+  position: absolute;
+  right: 24px;
+  top: calc(var(--nav-height) + 14px);
+
+  width: 330px;
+  padding: 16px;
+
+  border-radius: 14px;
+
+  background: rgba(12,12,12,0.95);
+  backdrop-filter: blur(14px);
+
+  box-shadow: 0 22px 60px rgba(0,0,0,0.6),
+              0 0 18px rgba(0,234,255,0.25);
+
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dropdown-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.dropdown-avatar-new {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.dropdown-user-info-new h4 {
+  font-size: 16px;
+  margin: 0;
+  color: white;
+}
+
+.dropdown-user-info-new p {
+  margin: 2px 0;
+  color: #9cbcbc;
+  font-size: 13px;
+}
+
+/* Buttons inside dropdown */
+.dropdown-inquiry-btn {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  font-weight: 700;
+  background: var(--user-border);
+  color: #001d22;
+}
+
+/* Logout */
+.logout-btn-new {
+  padding: 12px;
+  background: linear-gradient(145deg, #ff4d4d, #d62828);
+  border-radius: 12px;
+  border: none;
+  color: white;
+
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.logout-btn-new:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255,60,60,0.4);
+}
+
+/* ===========================
+    MOBILE NAV
+=========================== */
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+  }
+}

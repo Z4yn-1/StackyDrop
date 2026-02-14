@@ -1,0 +1,118 @@
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Main container */
+.container {
+  align-items: center;
+  background: #000;
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(0, 234, 255, 0.3), 0 0 100px rgba(0, 234, 255, 0.15);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  animation: glow 2s infinite ease-in-out alternate;
+}
+
+/* Text */
+.text {
+  color: #00eaff;
+  position: absolute;
+  bottom: -40px;
+  font-size: 13px;
+  opacity: 0;
+  letter-spacing: 1px;
+  animation: textFade 3.5s forwards ease-in-out;
+}
+
+/* Fingerprint lines */
+.fingerprint {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  opacity: 1;
+}
+
+.fingerprint-lines path {
+  stroke: #00ffff;
+  stroke-width: 2;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawFull 2s ease-in-out forwards;
+  filter: drop-shadow(0 0 6px #00eaff) drop-shadow(0 0 14px #00eaff);
+}
+
+/* Tick mark */
+.ok {
+  opacity: 0;
+  transform: scale(0);
+  animation: tickAppear 1.5s ease-in-out 2s forwards;
+  filter: drop-shadow(0 0 8px #00ffff);
+}
+
+/* --- Keyframes --- */
+
+/* Draw full fingerprint in 2s */
+@keyframes drawFull {
+  0% {
+    stroke-dashoffset: 200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Show tick for last 1.5s */
+@keyframes tickAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Text fade */
+@keyframes textFade {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+/* Glow animation */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.3), 0 0 50px rgba(0, 234, 255, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.5), 0 0 80px rgba(0, 234, 255, 0.4);
+  }
+}
